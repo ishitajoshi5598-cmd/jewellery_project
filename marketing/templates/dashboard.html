@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jewellery Marketing</title>
+</head>
+
+<body>
+
+<h1>Jewellery Marketing Dashboard</h1>
+
+<h2>Create Social Media Post</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Schedule Post</button>
+
+</form>
+
+<hr>
+
+<h2>Your Scheduled Posts</h2>
+
+{% for post in posts %}
+
+    <h3>{{ post.product_name }}</h3>
+
+    <img src="{{ post.image.url }}" width="150">
+
+    <p>{{ post.caption }}</p>
+
+    <p>Platform: {{ post.platform }}</p>
+
+    <p>Scheduled: {{ post.scheduled_time }}</p>
+
+    {% if post.published %}
+        <p>Published</p>
+    {% else %}
+        <p>Scheduled</p>
+    {% endif %}
+
+    <hr>
+
+{% empty %}
+
+    <p>No posts yet.</p>
+
+{% endfor %}
+
+</body>
+</html>
