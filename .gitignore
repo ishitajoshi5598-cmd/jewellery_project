@@ -4,3 +4,7 @@ db.sqlite3
 media/
 venv/
 .venv/
+streamlit_app/data/*
+!streamlit_app/data/.gitkeep
+streamlit_app/uploads/*
+!streamlit_app/uploads/.gitkeep

@@ -1,0 +1,670 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg: #100e0b;
+    --surface: #1a1612;
+    --surface-raised: #211c16;
+    --gold: #c9a24b;
+    --gold-bright: #e8c97a;
+    --gold-soft: rgba(201, 162, 75, 0.14);
+    --ivory: #f6efe3;
+    --muted: #a99c88;
+    --line: rgba(201, 162, 75, 0.22);
+    --green: #7fae8f;
+}
+
+html,
+body,
+[class*="css"] {
+    font-family: 'Jost', 'Segoe UI', sans-serif;
+}
+
+.stApp {
+    background:
+        radial-gradient(1100px 520px at 12% -12%, rgba(201, 162, 75, 0.13), transparent 60%),
+        radial-gradient(900px 480px at 100% 0%, rgba(120, 80, 40, 0.12), transparent 55%),
+        linear-gradient(180deg, #14110d 0%, #0e0c09 100%);
+    color: var(--ivory);
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    max-width: 1240px;
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+.hero {
+    padding: 0.4rem 0 1.7rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.1rem;
+}
+
+.hero-eyebrow {
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+    margin: 0.4rem 0 0.45rem;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    max-width: 44rem;
+    margin: 0;
+}
+
+.flash {
+    background: linear-gradient(90deg, rgba(127, 174, 143, 0.14), rgba(127, 174, 143, 0.04));
+    border: 1px solid rgba(127, 174, 143, 0.35);
+    border-radius: 12px;
+    color: #cfe3d5;
+    padding: 0.8rem 1rem;
+    margin: 0.7rem 0 0.2rem;
+    font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabs                                                                */
+/* ------------------------------------------------------------------ */
+div[data-baseweb="tab-list"] {
+    gap: 0.3rem;
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+}
+
+button[data-baseweb="tab"] {
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.85rem 1.15rem;
+}
+
+button[data-baseweb="tab"]:hover {
+    color: var(--gold-bright);
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--gold-bright);
+}
+
+div[data-baseweb="tab-highlight"] {
+    background-color: var(--gold);
+    height: 2px;
+}
+
+div[data-baseweb="tab-border"] {
+    background-color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Typography helpers                                                  */
+/* ------------------------------------------------------------------ */
+.section-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin: 1.5rem 0 0.85rem;
+    letter-spacing: 0.01em;
+}
+
+.results-count {
+    color: var(--muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0.2rem 0 0.9rem;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.overdue {
+    color: #d9917f;
+}
+
+/* ------------------------------------------------------------------ */
+/* Metrics                                                             */
+/* ------------------------------------------------------------------ */
+.metric-card {
+    background:
+        linear-gradient(160deg, rgba(201, 162, 75, 0.12), rgba(26, 22, 18, 0.9) 48%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.05rem 1.2rem 1rem;
+    min-height: 126px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    box-shadow: 0 20px 45px -32px rgba(0, 0, 0, 0.95);
+}
+
+.metric-label {
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    font-size: 0.66rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.metric-value {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.7rem;
+    line-height: 1.1;
+    color: var(--gold-bright);
+}
+
+.metric-hint {
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 300;
+}
+
+/* ------------------------------------------------------------------ */
+/* Upcoming mini cards                                                 */
+/* ------------------------------------------------------------------ */
+.mini-post {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(33, 28, 22, 0.92), rgba(23, 19, 15, 0.92));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0.75rem;
+    margin-bottom: 0.7rem;
+    box-shadow: 0 18px 40px -34px rgba(0, 0, 0, 0.95);
+}
+
+.mini-thumb {
+    flex: 0 0 82px;
+    width: 82px;
+    height: 82px;
+    border-radius: 11px;
+    background-color: var(--surface-raised);
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mini-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(201, 162, 75, 0.45);
+    font-size: 1.5rem;
+    background: radial-gradient(circle at 35% 25%, rgba(201, 162, 75, 0.16), rgba(26, 22, 18, 0.9));
+}
+
+.mini-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.mini-relative {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.mini-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--ivory);
+    margin: 0.28rem 0 0.15rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mini-meta {
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 300;
+}
+
+/* ------------------------------------------------------------------ */
+/* Glance card                                                         */
+/* ------------------------------------------------------------------ */
+.glance-card {
+    background: linear-gradient(180deg, rgba(33, 28, 22, 0.92), rgba(23, 19, 15, 0.92));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem 1.1rem;
+    box-shadow: 0 20px 45px -32px rgba(0, 0, 0, 0.95);
+}
+
+.glance-label {
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    font-size: 0.66rem;
+    color: var(--muted);
+}
+
+.glance-value {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.9rem;
+    color: var(--ivory);
+    margin: 0.1rem 0 1.1rem;
+}
+
+.platform-row {
+    margin-bottom: 0.85rem;
+}
+
+.platform-row-top {
+    display: flex;
+    justify-content: space-between;
+    color: #d8cdbb;
+    font-size: 0.8rem;
+    margin-bottom: 0.32rem;
+}
+
+.bar-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8f6f2c, var(--gold-bright));
+    min-width: 2px;
+}
+
+.glance-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 1.1rem 0 0.85rem;
+}
+
+.glance-foot {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-bottom: 0.4rem;
+}
+
+.glance-foot strong {
+    color: var(--ivory);
+    font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ */
+/* Post cards                                                          */
+/* ------------------------------------------------------------------ */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(180deg, rgba(33, 28, 22, 0.95), rgba(23, 19, 15, 0.95));
+    border: 1px solid var(--line) !important;
+    border-radius: 18px;
+    box-shadow: 0 24px 50px -36px rgba(0, 0, 0, 0.95);
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] > div {
+    padding: 0.35rem 0.45rem;
+}
+
+.card-image {
+    width: 100%;
+    height: 220px;
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--surface-raised);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-image-empty {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(201, 162, 75, 0.15), transparent 55%),
+        linear-gradient(160deg, #241f19, #17130f);
+}
+
+.card-image-empty span {
+    color: rgba(201, 162, 75, 0.4);
+    font-size: 2.4rem;
+}
+
+.card-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin: 0.9rem 0 0.45rem;
+}
+
+.platform-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.63rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+    background: rgba(201, 162, 75, 0.08);
+    white-space: nowrap;
+}
+
+.badge {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.badge-pending {
+    color: var(--gold-bright);
+    background: rgba(201, 162, 75, 0.12);
+    border: 1px solid rgba(201, 162, 75, 0.35);
+}
+
+.badge-published {
+    color: #a9d3b5;
+    background: rgba(127, 174, 143, 0.12);
+    border: 1px solid rgba(127, 174, 143, 0.35);
+}
+
+.card-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    line-height: 1.15;
+    color: var(--ivory);
+    margin-bottom: 0.3rem;
+}
+
+.card-meta {
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.55rem;
+}
+
+.card-caption {
+    color: #cfc4b2;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.55;
+    white-space: pre-line;
+    margin-bottom: 0.55rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Upload + forms                                                      */
+/* ------------------------------------------------------------------ */
+.upload-placeholder {
+    border: 1px dashed rgba(201, 162, 75, 0.35);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 30% 15%, rgba(201, 162, 75, 0.1), transparent 55%),
+        rgba(20, 17, 13, 0.55);
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.upload-placeholder span {
+    font-size: 2.2rem;
+    color: rgba(201, 162, 75, 0.5);
+}
+
+.char-count {
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    margin: -0.35rem 0 0.6rem;
+}
+
+label[data-testid="stWidgetLabel"] p {
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+[data-baseweb="input"] > div,
+[data-baseweb="textarea"],
+[data-baseweb="select"] > div {
+    background-color: rgba(20, 17, 13, 0.72) !important;
+    border-color: rgba(201, 162, 75, 0.25) !important;
+    border-radius: 10px !important;
+}
+
+input,
+textarea {
+    color: var(--ivory) !important;
+    font-family: 'Jost', sans-serif !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: rgba(20, 17, 13, 0.55);
+    border: 1px dashed rgba(201, 162, 75, 0.35);
+    border-radius: 14px;
+    padding: 0.9rem;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: var(--gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+.stButton > button {
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(201, 162, 75, 0.08);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    background: rgba(201, 162, 75, 0.16);
+}
+
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #d7b25f, #b98f37);
+    border: none;
+    color: #17120a;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #e8c97a, #c9a24b);
+    color: #120e07;
+    box-shadow: 0 10px 26px -12px rgba(201, 162, 75, 0.65);
+}
+
+[data-testid="stPopover"] > button {
+    width: 100%;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(201, 162, 75, 0.08);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+[data-testid="stPopover"] > button:hover {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    background: rgba(201, 162, 75, 0.16);
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty states + footer                                               */
+/* ------------------------------------------------------------------ */
+.empty-state {
+    text-align: center;
+    border: 1px dashed rgba(201, 162, 75, 0.3);
+    border-radius: 16px;
+    padding: 2.4rem 1rem;
+    background: rgba(26, 22, 18, 0.5);
+}
+
+.empty-mark {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+}
+
+.empty-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem;
+    color: var(--ivory);
+}
+
+.empty-copy {
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 300;
+}
+
+.app-footer {
+    margin-top: 2.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: rgba(169, 156, 136, 0.7);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1.2rem;
+    }
+
+    .hero {
+        padding-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .hero-eyebrow {
+        letter-spacing: 0.22em;
+        font-size: 0.62rem;
+    }
+
+    .metric-card {
+        min-height: 108px;
+        padding: 0.85rem 1rem;
+    }
+
+    .metric-value {
+        font-size: 2.15rem;
+    }
+
+    .card-image {
+        height: 200px;
+    }
+
+    .section-title {
+        font-size: 1.45rem;
+        margin-top: 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .mini-thumb {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+    }
+
+    .mini-title {
+        font-size: 1.1rem;
+    }
+
+    .card-image {
+        height: 180px;
+    }
+
+    .metric-card {
+        min-height: 96px;
+    }
+
+    .metric-value {
+        font-size: 1.9rem;
+    }
+}
