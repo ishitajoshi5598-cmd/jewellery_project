@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('marketing.urls')),
 ]
+//hasattr
 
 if settings.DEBUG:
     urlpatterns += static(
